@@ -165,59 +165,6 @@ def _post_hunk_review(repo: str, pr: int, token: str,
     else:
         log_err(f"Failed to create review: {r.status_code} {r.text}")
 
-# def post_from_reviews(owner_repo: str, pr: int, model_key: str, shot: str, dry_run: bool = False):
-#     token = load_github_token()
-#     if not token:
-#         log_err("GITHUB_TOKEN not set or missing in github_token.txt")
-#         sys.exit(1)
-
-#     model_id = resolve_model(model_key)
-#     diff_file = diff_path(owner_repo, pr)
-#     rev_file  = reviews_path(owner_repo, pr, model_id, shot)
-
-#     log_info(f"Posting comments from {rev_file}")
-
-#     # Load diff hunk spans (for mapping chosen_position → hunk)
-#     hunk_spans = _load_hunk_spans(diff_file)
-
-#     try:
-#         with open(rev_file, "r", encoding="utf-8") as f:
-#             rows = [json.loads(l) for l in f if l.strip()]
-#     except FileNotFoundError:
-#         log_err(f"Reviews file not found: {rev_file}")
-#         sys.exit(1)
-
-#     posted = 0
-#     for r in rows:
-#         if r.get("parse_fail"):
-#             continue
-#         body = (r.get("generated_comment") or "").strip()
-#         if not body:
-#             continue
-#         path = r.get("file_path")
-#         if not path:
-#             continue
-
-#         # 1) Try span directly from row hunk bounds
-#         span = _span_from_row_basic(r)
-#         # 2) Fallback: map chosen_position → hunk from diff file
-#         if not span:
-#             chosen_pos = r.get("chosen_position")
-#             span = _span_from_position(path, chosen_pos, hunk_spans)
-
-#         if not span:
-#             # Nothing we can do for this row
-#             continue
-
-#         _post_hunk_review(owner_repo, pr, token, span, body, dry_run=dry_run)
-#         posted += 1
-
-#     if posted == 0:
-#         log_info("No comments to post after filtering.")
-#     else:
-#         log_info(f"Posted {posted} comment(s).")
-
-
 def post_from_reviews(owner_repo: str, pr: int, model_key: str, shot: str, dry_run: bool = False):
     token = load_github_token()
     if not token:

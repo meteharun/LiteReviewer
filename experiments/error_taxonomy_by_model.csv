@@ -1,0 +1,5 @@
+model,hallucinated_issue,vague_feedback,wrong_issue_type,redundant_restatement,missed_important_issue,context_misunderstanding,other_failure,total_failed
+GPT-4,5,1,29,3,14,9,3,64
+Gemma-2B,4,7,53,17,8,18,0,107
+Mistral-7B,10,9,66,1,8,14,0,108
+Phi-3,5,11,55,12,12,15,4,114

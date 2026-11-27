@@ -1,0 +1,8 @@
+failure_category,count,percentage_of_failed_comments
+hallucinated_issue,24,6.1
+vague_feedback,28,7.1
+wrong_issue_type,203,51.7
+redundant_restatement,33,8.4
+missed_important_issue,42,10.7
+context_misunderstanding,56,14.2
+other_failure,7,1.8

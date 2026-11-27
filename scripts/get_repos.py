@@ -14,7 +14,7 @@ results = []
 query = 'language:Python sort:stars'
 repos = g.search_repositories(query=query)  # already sorted by stars desc
 
-for repo in repos[500:1500]:
+for repo in repos:
     print(f"Processing repo: {repo.full_name} with {repo.stargazers_count} stars")
     try:
         # skip forks

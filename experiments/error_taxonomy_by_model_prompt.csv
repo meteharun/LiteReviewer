@@ -1,0 +1,9 @@
+model,prompt,hallucinated_issue,vague_feedback,wrong_issue_type,redundant_restatement,missed_important_issue,context_misunderstanding,other_failure,total_failed
+GPT-4,few-shot,3,0,10,1,5,6,2,27
+GPT-4,zero-shot,2,1,19,2,9,3,1,37
+Gemma-2B,few-shot,2,2,21,6,6,11,0,48
+Gemma-2B,zero-shot,2,5,32,11,2,7,0,59
+Mistral-7B,few-shot,5,8,31,0,2,6,0,52
+Mistral-7B,zero-shot,5,1,35,1,6,8,0,56
+Phi-3,few-shot,3,3,17,8,7,10,2,50
+Phi-3,zero-shot,2,8,38,4,5,5,2,64
